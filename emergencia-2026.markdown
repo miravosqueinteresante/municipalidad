@@ -195,9 +195,10 @@ last_modified_at: 2026-12-13
   <h2 class="section-title">Qué se puede preguntar</h2>
 
   <p>
-    Estas son las preguntas que el registro deja abiertas. Cualquiera puede presentarlas por escrito como
-    pedido de acceso a la información pública (Ley 5282/2014); las tres primeras se responden con el
-    mismo sistema que produjo estos datos.
+    Estas son las preguntas que el registro deja abiertas. Ninguna se puede responder con este archivo:
+    por eso son preguntas. Cualquiera puede presentarlas por escrito como pedido de acceso a la
+    información pública (Ley 5282/2014); las tres primeras se responden con el mismo sistema que produjo
+    estos datos.
   </p>
 
   <ol class="preguntas">
@@ -205,7 +206,7 @@ last_modified_at: 2026-12-13
     <li>¿Por qué el listado de finalizados de 2024 no incluye a Gestión Ambiental, que recibió {{ ga.por_anio["2024"].pendientes | numero }} pedidos?</li>
     <li>¿Existe una orden de trabajo por cada reclamo? ¿Se puede publicar, aunque sea agregada por barrio y mes?</li>
     <li>¿Qué pasó con los más de 70 árboles que la propia Municipalidad estimó que requerían intervención en marzo de 2026?</li>
-    <li>¿Se cumplió el plazo del artículo 20 de la Ley 4928/2013 —cinco días hábiles desde el acta de inspección— en las solicitudes de autorización?</li>
+    <li>La Ley 4928/2013 fija cinco días hábiles, contados desde el acta de inspección, para que la Municipalidad resuelva si autoriza o rechaza una poda o una tala. ¿Se cumplió ese plazo en las {{ a.grupos[1].total | numero }} solicitudes de autorización?</li>
   </ol>
 </section>
 
