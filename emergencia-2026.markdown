@@ -192,6 +192,84 @@ last_modified_at: 2026-12-13
 </section>
 
 <section class="home-section">
+  <h2 class="section-title">Cuidar el árbol, no solo el reclamo</h2>
+
+  <p>
+    La ciudad ya tiene el plan escrito. La Ordenanza 340/13, vigente desde 2013, obliga a llevar un
+    registro de árboles, a protegerlos en las obras y a dejarles tierra en la vereda. Lo que no se
+    conoce es la evidencia de que se cumpla: ninguno de esos controles forma parte de la información
+    pública que este trabajo pudo consultar.
+  </p>
+
+  <div class="table-wrap">
+    <table class="dash-table">
+      <thead>
+        <tr>
+          <th scope="col">Lo que la ordenanza ya exige</th>
+          <th scope="col">Artículo</th>
+          <th scope="col">Qué permitiría verificar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Un registro actualizado de los árboles, con ubicación, especie y edad aproximada.</td>
+          <td>15</td>
+          <td>Cuántos árboles hay, de qué especie y dónde.</td>
+        </tr>
+        <tr>
+          <td>En las aceras, un cantero de hasta 1,00 × 1,00 m con los bordes protegidos por un cordón.</td>
+          <td>17</td>
+          <td>Cuántos árboles están en tierra y no rodeados de cemento.</td>
+        </tr>
+        <tr>
+          <td>Las obras no son causa de tala; los planos deben proyectarse para evitarla.</td>
+          <td>9 y 10</td>
+          <td>Cuántas talas se autorizaron por obra y cuántas se evitaron.</td>
+        </tr>
+        <tr>
+          <td>Tala o trasplante de particulares con certificado de un profesional idóneo.</td>
+          <td>12</td>
+          <td>Si la autorización se apoyó en un criterio técnico.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>La demanda, por tipo de intervención</h3>
+
+  <p>
+    De los {{ a.grupos[0].total | numero }} pedidos del núcleo, {{ a.grupos[0].categorias[0].total | numero }}
+    son de poda y {{ a.grupos[0].categorias[1].total | numero }} de destronque: el
+    {{ a.grupos[0].categorias[1].total | times: 100.0 | divided_by: a.grupos[0].total | round: 0 }} % de lo
+    que se pide es sacar el árbol, no podarlo. Una ciudad que extrae uno de cada tres árboles que se le
+    reclaman necesita una meta de copa, no una cola de espera.
+  </p>
+
+  <h3>Un caso en la misma sesión</h3>
+
+  <p>
+    El 11/12/2026, en la sesión convocada por la emergencia, la Junta Municipal aprobó por 16 votos contra
+    6 dos excepciones al Plan Regulador, entre ellas un edificio de 44 pisos en Ntra. Señora del Carmen y
+    Dr. López Moreira
+    (<a href="https://www.hoy.com.py/politica/2026/12/11/en-plena-emergencia-concejales-aprueban-construccion-de-edificio-de-44-pisos" target="_blank" rel="noopener noreferrer">HOY, 11/12/2026</a>).
+    La misma semana, el reporte municipal que cita ese diario contabilizaba 1.500 árboles caídos; el
+    récord anterior era de 800.
+  </p>
+
+  <p>
+    La ordenanza exige que los planos de obra eviten la tala (art. 9) y que los predios de más de
+    1.000 m² presenten un proyecto de arborización (art. 14). Los dictámenes del Consejo del Plan
+    Regulador no forman parte del registro disponible para este trabajo: no se puede verificar si esas
+    exigencias se evaluaron. Esa es, exactamente, la pregunta que la ciudad no puede responder hoy.
+  </p>
+
+  <p class="dash-note">
+    El registro mide volumen y espera; no mide calidad de poda, estado de las raíces ni superficie
+    impermeable. Por eso esta sección propone indicadores y no dictamina sobre el pasado.
+  </p>
+</section>
+
+<section class="home-section">
   <h2 class="section-title">Qué preguntar y qué proponer</h2>
 
   <p>
