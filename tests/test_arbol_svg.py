@@ -1,8 +1,8 @@
-"""Tests del árbol decorativo.
+"""Tests de la escena decorativa.
 
-Verifican que el SVG sea válido, pequeño, decorativo y reproducible, y que el
-archivo commiteado coincida con lo que produce el generador. Si alguien edita
-el SVG a mano y no el generador, el test falla.
+Verifican que el SVG sea válido, decorativo, reproducible y que contenga las
+piezas que la interacción CSS necesita: el grupo que gira y los dos estados de
+los cables. Si alguien edita el SVG a mano y no el generador, el test falla.
 """
 
 import os
@@ -29,28 +29,31 @@ def test_svg_es_decorativo():
     assert "<script" not in svg
 
 
-def test_svg_lleva_sus_propios_estilos():
-    # Se usa como <img>: las variables del sitio no llegan, así que el SVG
-    # necesita su <style> con respaldos literales.
-    svg = build_svg()
-    assert "<style>" in svg
-    assert "var(--link-color,#5cc98a)" in svg
+def test_svg_no_lleva_estilos_propios():
+    # Inline en la página: un <style> dentro del SVG se filtraría al documento.
+    assert "<style>" not in build_svg()
 
 
-def test_svg_tiene_estructura_de_arbol():
+def test_svg_tiene_las_piezas_de_la_escena():
     svg = build_svg()
-    assert svg.count("<path") >= 6
-    assert svg.count('class="leaf"') >= 3
-    for grupo in ("ground", "canopy", "trunk"):
-        assert f'class="{grupo}"' in svg
+    for clase in ("suelo", "poste", "arbol", "copa", "calle", "cordón"):
+        assert f'class="{clase}"' in svg, clase
+
+
+def test_cables_en_dos_estados():
+    svg = build_svg()
+    assert 'cables--rest' in svg
+    assert 'cables--sag' in svg
+    # Tres cables en cada estado.
+    assert svg.count("Q") >= 6
 
 
 def test_generador_es_determinista():
     assert build_svg() == build_svg()
 
 
-def test_archivo_commiteado_coincide_con_el_generador():
-    path = os.path.join(REPO, "assets", "images", "emergencia-arbol.svg")
+def test_include_commiteado_coincide_con_el_generador():
+    path = os.path.join(REPO, "_includes", "emergencia-arbol.svg")
     assert os.path.exists(path), "correr scripts/build_arbol_svg.py"
     with open(path, encoding="utf-8") as fh:
         assert fh.read() == build_svg()

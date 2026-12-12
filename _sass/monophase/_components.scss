@@ -536,18 +536,133 @@
 
 @media (min-width: 48rem) {
   .emergencia-hero {
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 320px 1fr;
     gap: 2rem;
   }
 }
 
-.arbol-hero {
+/* Escena de portada: vereda, poste, cables y árbol.
+   El reposo es el dibujo; el puntero es un extra. */
+
+.arbol-escena {
   display: block;
   width: 100%;
-  max-width: 280px;
+  max-width: 300px;
   height: auto;
   margin: 0 auto;
-  opacity: 0.95;
+  overflow: visible;
+}
+
+.arbol-escena .calle {
+  fill: var(--surface-color);
+  stroke: var(--border-color);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.arbol-escena .junta {
+  fill: none;
+  stroke: var(--border-color);
+  stroke-width: 1;
+  opacity: 0.65;
+  vector-effect: non-scaling-stroke;
+}
+
+.arbol-escena .cordón {
+  fill: none;
+  stroke: var(--border-color-strong);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.arbol-escena .cara,
+.arbol-escena .tapa,
+.arbol-escena .brazo,
+.arbol-escena .aislador {
+  fill: var(--surface-color);
+  stroke: var(--border-color-strong);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.arbol-escena .cara--r {
+  fill: #171b19;
+}
+
+.arbol-escena .hoja {
+  fill: var(--surface-color);
+  stroke: var(--border-color-strong);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.arbol-escena .rama,
+.arbol-escena .cables {
+  fill: none;
+  stroke: var(--border-color-strong);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.arbol-escena .sombra {
+  fill: none;
+  stroke: var(--border-color);
+  stroke-width: 1;
+  opacity: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.arbol-escena .hoja-brillo {
+  fill: none;
+  stroke: var(--link-color);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+/* El árbol gira sobre la base del tronco; los cables ceden. */
+
+.arbol-escena .arbol {
+  transform-box: view-box;
+  transform-origin: 300px 268px;
+  transition: transform 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.arbol-escena .cables {
+  transition: opacity 450ms ease;
+}
+
+.arbol-escena .cables--sag {
+  opacity: 0;
+}
+
+.arbol-escena:hover .arbol,
+.arbol-escena:focus-visible .arbol,
+.arbol-escena.is-hover .arbol {
+  transform: rotate(-36deg);
+}
+
+.arbol-escena:hover .cables--rest,
+.arbol-escena:focus-visible .cables--rest,
+.arbol-escena.is-hover .cables--rest {
+  opacity: 0;
+}
+
+.arbol-escena:hover .cables--sag,
+.arbol-escena:focus-visible .cables--sag,
+.arbol-escena.is-hover .cables--sag {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arbol-escena .arbol,
+  .arbol-escena .cables {
+    transition: none;
+  }
 }
 
 /* Cuatro cifras en dos columnas dentro de la portada: en una sola fila no caben. */

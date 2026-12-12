@@ -16,8 +16,7 @@ last_modified_at: 2026-12-13
 {% assign pasos = site.data.emergencia_cronologia.hitos | where: "paso", true %}
 
 <div class="emergencia-hero">
-  <img class="arbol-hero" src="{{ '/assets/images/emergencia-arbol.svg' | relative_url }}"
-       alt="" width="280" height="224" loading="eager" decoding="async">
+  {% include emergencia-arbol.svg %}
   <div class="kpi-grid">
     <div class="kpi-card">
       <div class="kpi-value">{{ a.grupos[0].total | numero }}</div>
