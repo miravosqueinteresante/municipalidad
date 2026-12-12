@@ -26,6 +26,7 @@ hitos:
     fuente_titulo: "ABC Color — «Nenecho Rodríguez renuncia a la Intendencia de Asunción»"
     fuente_url: "https://www.abc.com.py/politica/2025/08/22/nenecho-rodriguez-renuncia-a-la-intendencia-de-asuncion"
     fecha_corte: "2025-08-22"
+    paso: true
     estado: verified_secondary
     publicar: true
     nota: null
@@ -51,11 +52,12 @@ hitos:
     nota: null
 
   - fecha: "2025-08-27"
-    hecho: "La Junta Municipal elige intendente a Luis Bello con 15 votos; había asumido por sucesión como presidente del cuerpo el 22/8/2025."
+    hecho: "La Junta Municipal elige intendente interino a Luis Bello con 15 votos (nueve cartistas y seis disidentes); era suplente del concejal Luis Fernando Bernal."
     institucion: "Junta Municipal de Asunción"
     fuente_titulo: "ABC Color — «Luis Bello, nuevo intendente de Asunción: fue elegido con voto secreto»"
     fuente_url: "https://www.abc.com.py/politica/2025/08/27/luis-bello-nuevo-intendente-de-asuncion-fue-elegido-con-voto-secreto"
     fecha_corte: "2025-08-27"
+    paso: true
     estado: verified_secondary
     publicar: true
     nota: "Completó el período 2021–2026."
@@ -76,6 +78,7 @@ hitos:
     fuente_titulo: "«Preocupa la caída de árboles tras la tormenta y el Municipio avanza en un plan integral de gestión del arbolado urbano»"
     fuente_url: "https://www.asuncion.gov.py/servicios-urbanos/preocupa-la-caida-de-arboles-tras-la-tormenta-y-el-municipio-avanza-en-un-plan-integral-de-gestion-del-arbolado-urbano"
     fecha_corte: "2026-03-05"
+    paso: true
     estado: verified_primary
     publicar: true
     nota: "Declaración del Ing. Armando Becvort, gestión Bello. «Más de 70» es una estimación preliminar, no un inventario."
@@ -86,6 +89,7 @@ hitos:
     fuente_titulo: "Pedido 106387 (Ley 5282/2014), Memo D.A.C. N.° 34/2026"
     fuente_url: "https://datospublicos.muchotexto.net/datos/reclamos.json"
     fecha_corte: "2026-09-11"
+    paso: true
     estado: verified_primary
     publicar: true
     nota: "Fecha de corte del dataset. No contiene ningún día posterior."
@@ -146,6 +150,7 @@ hitos:
     fuente_titulo: "ABC Color y La Política Online — cobertura del 10/12/2026"
     fuente_url: "https://www.abc.com.py/politica/2026/12/10/sesion-a-oscuras-en-la-junta-convocan-a-soledad-nunez-tras-el-temporal-y-la-crecida-del-rio-en-asuncion"
     fecha_corte: "2026-12-10"
+    paso: true
     estado: verified_secondary
     publicar: true
     nota: "No se archivó un parte meteorológico oficial con hora e intensidad."

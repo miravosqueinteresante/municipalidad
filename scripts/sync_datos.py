@@ -32,6 +32,7 @@ TIMEOUT = 60
 FILES = {
     "reclamos.json": ("_meta", "kpis", "por_anio", "por_categoria", "por_dependencia"),
     "arbolado.json": ("_meta", "grupos", "titular", "administraciones"),
+    "emergencia.json": ("_meta", "espera", "cierre", "cobertura_finalizados"),
 }
 
 
@@ -50,6 +51,8 @@ def valid(payload, required):
 def describe(payload):
     if "kpis" in payload:
         return "%d registros" % payload["kpis"].get("total", 0)
+    if "espera" in payload:
+        return "%d pendientes con fecha" % payload["espera"]["global"].get("n", 0)
     return "%d registros de arbolado" % payload.get("total_registros_arbolado", 0)
 
 

@@ -42,6 +42,7 @@ exclude:
   - vendor/ruby/
   - AGENTS.md
   - README.md
+  - tests/
 
 # Monophase theme settings
 tagline: "Reclamos ciudadanos de Asunción"

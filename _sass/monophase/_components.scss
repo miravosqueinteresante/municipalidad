@@ -522,3 +522,219 @@
   line-height: 1.6;
   color: var(--text-color-light);
 }
+
+
+/* ── Emergencia 2026 ─────────────────────────────────────────────── */
+
+.emergencia-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacer-2);
+  align-items: center;
+  margin: var(--spacer) 0 var(--spacer-2);
+}
+
+@media (min-width: 48rem) {
+  .emergencia-hero {
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+  }
+}
+
+.arbol-hero {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto;
+  opacity: 0.95;
+}
+
+/* Cuatro cifras en dos columnas dentro de la portada: en una sola fila no caben. */
+.emergencia-hero .kpi-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Franja de cinco pasos */
+
+.pasos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.paso {
+  position: relative;
+  padding: 0.9rem 0 0.9rem 1.4rem;
+  border-left: 1px solid var(--border-color);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.paso::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 1.25rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--link-color);
+}
+
+.paso-fecha {
+  display: block;
+  font-family: var(--code-font-family);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-color-light);
+}
+
+@media (min-width: 48rem) {
+  .pasos {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+  .paso {
+    padding: 1.1rem 0 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border-color);
+  }
+  .paso::before {
+    left: 0;
+    top: -4px;
+  }
+}
+
+/* Barras */
+
+.barra {
+  display: inline-block;
+  width: 55%;
+  min-width: 4rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--surface-raised);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.barra i {
+  display: block;
+  height: 100%;
+  width: calc(var(--t) * 1%);
+  background: var(--link-color);
+}
+
+.barra-num {
+  margin-left: 0.55rem;
+  font-family: var(--code-font-family);
+  font-size: 0.82rem;
+  vertical-align: middle;
+}
+
+.sin-datos {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-color-light);
+}
+
+/* Espera */
+
+.espera {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.espera li {
+  display: grid;
+  grid-template-columns: 11rem 1fr 4rem;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.45rem 0;
+  font-size: 0.85rem;
+}
+
+.espera .barra {
+  width: 100%;
+}
+
+.espera-label {
+  color: var(--text-color-light);
+}
+
+.espera-num {
+  font-family: var(--code-font-family);
+  text-align: right;
+  color: var(--body-color);
+}
+
+@media (max-width: 40rem) {
+  .espera li {
+    grid-template-columns: 1fr auto;
+  }
+  .espera .barra {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+/* Límites y preguntas */
+
+.limites {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .limites {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.limite {
+  padding: 1.15rem 1.25rem;
+  background: var(--surface-color);
+}
+
+.limite h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.limite p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-color-light);
+}
+
+.preguntas li {
+  margin-bottom: 0.7rem;
+  line-height: 1.6;
+}
+
+summary {
+  cursor: pointer;
+  padding: 0.6rem 0;
+  font-weight: 600;
+}
+
+details {
+  border-bottom: 1px solid var(--border-color);
+}

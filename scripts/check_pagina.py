@@ -35,10 +35,14 @@ SITIO = os.path.join(REPO, "_site", "emergencia-2026", "index.html")
 REQUIRED = {
     "_data/reclamos.json": ("_meta", "kpis", "por_anio", "por_categoria", "por_dependencia"),
     "_data/arbolado.json": ("_meta", "grupos", "titular", "administraciones", "total_registros_arbolado"),
+    "_data/emergencia.json": ("_meta", "espera", "cierre", "cobertura_finalizados"),
 }
 
 # Cifras que la página NO debe escribir a mano: tienen que venir de _data.
-CIFRAS_PROHIBIDAS = ("1306", "1.306", "1982", "1.982", "3776", "3.776", "5264", "5.264")
+CIFRAS_PROHIBIDAS = (
+    "1306", "1.306", "1982", "1.982", "3776", "3.776", "5264", "5.264",
+    "750", "1890", "1.890", "51,2", "2,1", "11,6", "0,8", "95,6", "88,4", "57,0", "21,2",
+)
 
 PROMESAS = (
     "pendiente de expediente",
@@ -137,8 +141,9 @@ def fallas_pagina(fallas):
         if "permalink: /emergencia-2026/" not in front:
             fallas.append("falta permalink /emergencia-2026/")
 
-    if "11/09/2026" not in src:
-        fallas.append("la página no declara la fecha de corte 11/09/2026")
+    # La fecha de corte se suministra vía Liquid; se controla en el HTML.
+    if ".fecha_corte" not in src and "11/09/2026" not in src:
+        fallas.append("la página no declara la fecha de corte del registro")
 
     bajo = src.lower()
     for frase in PROMESAS:
@@ -175,16 +180,21 @@ def fallas_html(fallas):
     html_src = leer(SITIO)
     texto = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_src))
 
-    for rotulo in ("1.982" if "1.982" in texto else "1982",
-                   "15560" if "15560" in texto else "15.560"):
+    if len(html_src.encode("utf-8")) > 60_000:
+        fallas.append("la página supera los 60 KB de HTML")
+
+    for rotulo in ("1.982", "750", "51,2", "sin datos", "hasta el 11/09/2026"):
         if rotulo not in texto:
-            fallas.append(f"el HTML no muestra la cifra {rotulo}: ¿Liquid sin datos?")
+            fallas.append(f"el HTML no muestra «{rotulo}»: ¿Liquid sin datos?")
+
+    # La tasa vieja (86/1.982 = 4,3 %) se retiró: 2024 no está cubierto.
+    # Se permite citarla entre guillemets en el registro de correcciones.
+    sin_citas = re.sub(r"«[^»]*»", "", texto)
+    if "4,3" in sin_citas:
+        fallas.append("el HTML todavía muestra la tasa vieja 4,3")
 
     if "{{" in html_src or "{%" in html_src:
         fallas.append("quedaron etiquetas Liquid sin renderizar en el HTML")
-
-    if "Corte del registro:" not in texto:
-        fallas.append("el HTML no muestra el bloque de corte del registro")
 
 
 def revisar_urls(fallas):
