@@ -1,0 +1,217 @@
+# Cronología del temporal del 8 de diciembre de 2026 y su marco institucional
+#
+# Cada entrada lleva institución, fuente y estado de verificación.
+# publicar: false = existe en el registro de trabajo pero NO se muestra en la
+# página, porque su fuente no está archivada o su fecha está en disputa.
+#
+# Estados: verified_primary | verified_secondary | partially_verified | disputed | pending
+# Fuentes completas: Reclamos Municipalidad/Emergencia/fuentes/INDEX.md
+
+_meta:
+  titulo: "Cronología: del registro de reclamos al temporal del 8 de diciembre"
+  actualizado: "2026-12-12"
+  corte_datos: "11/09/2026"
+  nota: >-
+    La línea municipal y la nacional se incluyen porque el dataset abarca tres
+    gobiernos municipales y una intervención. Ninguna entrada atribuye
+    responsabilidad: fija períodos, cargos, actos y declaraciones con fecha.
+  regla: >-
+    Las entradas con publicar: false no se muestran. No son «pendientes de
+    trámite»: son datos que el archivo disponible no permite sostener.
+
+hitos:
+  - fecha: "2021-11-09"
+    hecho: "Óscar «Nenecho» Rodríguez asume la Intendencia de Asunción, reelecto para el período 2021–2026."
+    institucion: "Municipalidad de Asunción"
+    fuente_titulo: "ABC Color — «Nenecho Rodríguez renuncia a la Intendencia de Asunción»"
+    fuente_url: "https://www.abc.com.py/politica/2025/08/22/nenecho-rodriguez-renuncia-a-la-intendencia-de-asuncion"
+    fecha_corte: "2025-08-22"
+    estado: verified_secondary
+    publicar: true
+    nota: null
+
+  - fecha: "2025-06-24"
+    hecho: "El Poder Ejecutivo designa interventor de la Municipalidad mediante el Decreto 4059/2025, en el marco de la Ley 317/1994."
+    institucion: "Poder Ejecutivo"
+    fuente_titulo: "Decreto 4059/2025 (no archivado)"
+    fuente_url: null
+    fecha_corte: null
+    estado: pending
+    publicar: false
+    nota: "El decreto no está archivado. No se publica la fecha como hecho verificado."
+
+  - fecha: "2025-08-22"
+    hecho: "Rodríguez renuncia a la Intendencia en medio de la intervención, ante la posibilidad de ser destituido por la Cámara de Diputados."
+    institucion: "Municipalidad de Asunción"
+    fuente_titulo: "ABC Color — «Nenecho Rodríguez renuncia a la Intendencia de Asunción»"
+    fuente_url: "https://www.abc.com.py/politica/2025/08/22/nenecho-rodriguez-renuncia-a-la-intendencia-de-asuncion"
+    fecha_corte: "2025-08-22"
+    estado: verified_secondary
+    publicar: true
+    nota: null
+
+  - fecha: "2025-08-27"
+    hecho: "La Junta Municipal elige intendente a Luis Bello con 15 votos; había asumido por sucesión como presidente del cuerpo el 22/8/2025."
+    institucion: "Junta Municipal de Asunción"
+    fuente_titulo: "ABC Color — «Luis Bello, nuevo intendente de Asunción: fue elegido con voto secreto»"
+    fuente_url: "https://www.abc.com.py/politica/2025/08/27/luis-bello-nuevo-intendente-de-asuncion-fue-elegido-con-voto-secreto"
+    fecha_corte: "2025-08-27"
+    estado: verified_secondary
+    publicar: true
+    nota: "Completó el período 2021–2026."
+
+  - fecha: "2025-10-23"
+    hecho: "Concluye formalmente el período de intervención de la Municipalidad."
+    institucion: "Poder Ejecutivo"
+    fuente_titulo: "Diario HOY — «Concluye formalmente el periodo de intervención» (sin cuerpo útil)"
+    fuente_url: null
+    fecha_corte: null
+    estado: pending
+    publicar: false
+    nota: "El archivo descargado no tiene cuerpo legible. La fecha queda sin verificar."
+
+  - fecha: "2026-03-05"
+    hecho: "La Municipalidad publica que las solicitudes de poda y corte superan la capacidad operativa del Municipio y que, preliminarmente, se estima que más de 70 árboles requerirán intervención progresiva."
+    institucion: "Municipalidad de Asunción — Dirección de Servicios Urbanos"
+    fuente_titulo: "«Preocupa la caída de árboles tras la tormenta y el Municipio avanza en un plan integral de gestión del arbolado urbano»"
+    fuente_url: "https://www.asuncion.gov.py/servicios-urbanos/preocupa-la-caida-de-arboles-tras-la-tormenta-y-el-municipio-avanza-en-un-plan-integral-de-gestion-del-arbolado-urbano"
+    fecha_corte: "2026-03-05"
+    estado: verified_primary
+    publicar: true
+    nota: "Declaración del Ing. Armando Becvort, gestión Bello. «Más de 70» es una estimación preliminar, no un inventario."
+
+  - fecha: "2026-09-11"
+    hecho: "Último día incluido en los 15.560 registros de reclamos entregados por la Municipalidad."
+    institucion: "Departamento de Atención al Ciudadano"
+    fuente_titulo: "Pedido 106387 (Ley 5282/2014), Memo D.A.C. N.° 34/2026"
+    fuente_url: "https://datospublicos.muchotexto.net/datos/reclamos.json"
+    fecha_corte: "2026-09-11"
+    estado: verified_primary
+    publicar: true
+    nota: "Fecha de corte del dataset. No contiene ningún día posterior."
+
+  - fecha: "2026-09-12"
+    hecho: "La Junta Municipal aprueba una declaración de emergencia por 120 días, antes de las elecciones municipales."
+    institucion: "Junta Municipal de Asunción"
+    fuente_titulo: "ABC Color — «Sesión a oscuras en la Junta»; declaración del concejal Nasser Esgaib"
+    fuente_url: "https://www.abc.com.py/politica/2026/12/10/sesion-a-oscuras-en-la-junta-convocan-a-soledad-nunez-tras-el-temporal-y-la-crecida-del-rio-en-asuncion"
+    fecha_corte: "2026-12-10"
+    estado: disputed
+    publicar: true
+    nota: "Esgaib afirma que se aprobó el 12/9/2026; ABC dice «dos semanas antes de las elecciones». La resolución no está archivada: se publica el mes, no el día."
+
+  - fecha: "2026-10-04"
+    hecho: "Elecciones municipales: Soledad Núñez gana la Intendencia de Asunción y Camilo Pérez reconoce el resultado."
+    institucion: "Tribunal Superior de Justicia Electoral (conteo preliminar, TREP)"
+    fuente_titulo: "Infobae/EFE — «La opositora Soledad Núñez asume como intendenta de Asunción»; Rio Times — «Paraguay Election: Núñez Wins Asunción»"
+    fuente_url: "https://www.infobae.com/america/agencias/2026/11/04/la-opositora-soledad-nunez-asume-como-intendenta-de-asuncion-y-promete-transparencia"
+    fecha_corte: "2026-11-03"
+    estado: verified_secondary
+    publicar: true
+    nota: "El conteo preliminar publicado por Rio Times (47,78 % vs. 45,98 %) no se publica como cifra: la fuente se declara producida por una redacción automatizada y no se cotejó con el acta del TSJE."
+
+  - fecha: "2026-11-03"
+    hecho: "Soledad Núñez asume la Intendencia de Asunción para el período 2026–2031."
+    institucion: "Municipalidad de Asunción"
+    fuente_titulo: "Infobae/EFE — «La opositora Soledad Núñez asume como intendenta de Asunción»"
+    fuente_url: "https://www.infobae.com/america/agencias/2026/11/04/la-opositora-soledad-nunez-asume-como-intendenta-de-asuncion-y-promete-transparencia"
+    fecha_corte: "2026-11-03"
+    estado: verified_secondary
+    publicar: true
+    nota: "Llevaba 35 días en el cargo cuando ocurrió el temporal."
+
+  - fecha: "2026-11-06"
+    hecho: "Pedro Alliana jura como presidente de la República tras la destitución de Santiago Peña en un juicio político."
+    institucion: "Congreso Nacional / Presidencia de la República"
+    fuente_titulo: "DW — «Pedro Alliana asume como nuevo presidente de Paraguay tras destitución de Santiago Peña»"
+    fuente_url: "https://www.dw.com/es/pedro-alliana-asume-como-nuevo-presidente-de-paraguay-tras-destituci%C3%B3n-de-santiago-pe%C3%B1a/a-79882858"
+    fecha_corte: "2026-11-07"
+    estado: disputed
+    publicar: true
+    nota: "DW titula «destitución» en el cuerpo y «renuncia» en una nota vinculada. Se publica la salida del cargo con ambas versiones."
+
+  - fecha: "2026-11-11"
+    hecho: "En la primera sesión ordinaria de la nueva Junta, Núñez expone una deuda flotante de G. 43.000 millones (US$ 7,2 millones); la mayoría colorada frena la reprogramación de G. 7.057 millones para combustible."
+    institucion: "Intendencia y Junta Municipal de Asunción"
+    fuente_titulo: "ABC Color — «Soledad Núñez recibió US$ 7,2 millones de deuda…»"
+    fuente_url: "https://www.abc.com.py/nacionales/2026/11/11/soledad-nunez-recibio-us-72-millones-de-deuda-no-hay-combustible-para-recoleccion-de-basuras-ni-bacheo"
+    fecha_corte: "2026-11-11"
+    estado: verified_secondary
+    publicar: true
+    nota: "Cifras declaradas por la Intendencia, no auditadas en este trabajo."
+
+  - fecha: "2026-12-08"
+    hecho: "Un temporal azota Asunción y el área metropolitana: caída de árboles, cortes de energía y crecida del río Paraguay."
+    institucion: "Cobertura de prensa"
+    fuente_titulo: "ABC Color y La Política Online — cobertura del 10/12/2026"
+    fuente_url: "https://www.abc.com.py/politica/2026/12/10/sesion-a-oscuras-en-la-junta-convocan-a-soledad-nunez-tras-el-temporal-y-la-crecida-del-rio-en-asuncion"
+    fecha_corte: "2026-12-10"
+    estado: verified_secondary
+    publicar: true
+    nota: "No se archivó un parte meteorológico oficial con hora e intensidad."
+
+  - fecha: "2026-12-09"
+    hecho: "Se declara la emergencia nacional por 30 días (Decreto 7320/2026) y se dictan medidas para funcionarios afectados (Decreto 7321/2026)."
+    institucion: "Poder Ejecutivo"
+    fuente_titulo: "Decretos 7320/2026 y 7321/2026 (no archivados)"
+    fuente_url: null
+    fecha_corte: null
+    estado: pending
+    publicar: false
+    nota: "Solo referencia de la auditoría inicial. No se publica el número ni el contenido sin el texto archivado."
+
+  - fecha: "2026-12-10"
+    hecho: "La Junta Municipal sesiona de forma extraordinaria sobre la respuesta al temporal, convoca a la intendenta para el 11/12 a las 10:00 y aprueba el alquiler de camiones y la compra de diésel en medio del quiebre de tres integrantes de la bancada cartista."
+    institucion: "Junta Municipal de Asunción"
+    fuente_titulo: "NPY — «Álvaro Grau cuestiona a concejales colorados…»; ABC Color — «Sesión a oscuras en la Junta»; La Política Online — «Los colorados cruzaron a Sole…»"
+    fuente_url: "https://www.npy.com.py/noticias/nacionales/politica/alvaro-grau-cuestiona-a-concejales-colorados-por-convocar-a-soledad-nunez-en-plena-emergencia"
+    fecha_corte: "2026-12-10"
+    estado: verified_secondary
+    publicar: true
+    nota: "Resolución firmada por el presidente de la Junta, Gerardo Benítez Ayala. Núñez anunció que asistiría sola el 11/12. No se archivó cobertura de esa sesión: la página no afirma qué ocurrió en ella."
+
+# Cifras del temporal: se publican por separado, con medio y fecha, sin consolidar
+# un balance. Ver research_emergencia_2026/gap_report.md §3.
+cifras:
+  - indicador: "Fallecidos"
+    valor: "8 el 9/12; 12 el 10/12"
+    institucion: "Sin conteo institucional identificado"
+    fuente_titulo: "DW"
+    fuente_url: "https://www.dw.com/es/pedro-alliana-asume-como-nuevo-presidente-de-paraguay-tras-destituci%C3%B3n-de-santiago-pe%C3%B1a/a-79882858"
+    fuente_titulo_2: "ABC Color y La Política Online"
+    fuente_url_2: "https://www.abc.com.py/politica/2026/12/10/sesion-a-oscuras-en-la-junta-convocan-a-soledad-nunez-tras-el-temporal-y-la-crecida-del-rio-en-asuncion"
+    fecha: "2026-12-09"
+    fecha_texto: "9 y 10/12/2026"
+    cobertura: "Asunción y área metropolitana"
+    estado: disputed
+    nota: "El conteo subió de 8 a 12 entre el 9 y el 10 de diciembre. Son el mismo temporal: DW cubre «la noche del martes». No se identificó la institución que produjo ninguno de los dos conteos; se publican las dos cifras con su fecha."
+
+  - indicador: "Árboles caídos"
+    valor: "más de 1.600"
+    institucion: "Sin conteo oficial identificado"
+    fuente_titulo: "La Política Online"
+    fuente_url: "https://www.lapoliticaonline.com/paraguay/asuncion/colorados-corren-a-sole-nunez-tras-el-temporal-y-las-crecidas-en-asuncion-y-la-convocan-ante-la-junta-para-manana"
+    fecha: "2026-12-10"
+    cobertura: "Asunción"
+    estado: verified_secondary
+    nota: "Cifra periodística. El concejal Pablo Callizo estimó en la misma sesión entre 300 y 400 solo en Asunción."
+
+  - indicador: "Familias damnificadas por la crecida"
+    valor: "más de 3.500"
+    institucion: "Sin conteo institucional identificado"
+    fuente_titulo: "ABC Color"
+    fuente_url: "https://www.abc.com.py/politica/2026/12/10/sesion-a-oscuras-en-la-junta-convocan-a-soledad-nunez-tras-el-temporal-y-la-crecida-del-rio-en-asuncion"
+    fecha: "2026-12-10"
+    cobertura: "Asunción"
+    estado: disputed
+    nota: "LPO informa 4.000 familias desplazadas. Se publican ambas o ninguna."
+
+  - indicador: "Nivel del río Paraguay"
+    valor: "5,87 m"
+    institucion: "Sin conteo institucional identificado"
+    fuente_titulo: "ABC Color"
+    fuente_url: "https://www.abc.com.py/politica/2026/12/10/sesion-a-oscuras-en-la-junta-convocan-a-soledad-nunez-tras-el-temporal-y-la-crecida-del-rio-en-asuncion"
+    fecha: "2026-12-10"
+    cobertura: "Asunción"
+    estado: verified_secondary
+    nota: null

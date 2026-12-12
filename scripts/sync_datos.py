@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Sync reclamos.json desde MuchoTexto Data (datos-publicos) al sitio Jekyll.
+"""Sincroniza los JSON agregados de MuchoTexto Data al sitio Jekyll.
 
-Descarga el dataset agregado de reclamos de la Municipalidad de Asunción desde
-https://github.com/miravosqueinteresante/datos-publicos y lo escribe en
-`_data/reclamos.json` para que el dashboard lo consuma vía `site.data.reclamos`.
+Descarga `reclamos.json` y `arbolado.json` desde
+https://github.com/miravosqueinteresante/datos-publicos y los escribe en
+`_data/` para que el sitio los consuma vía `site.data.*`.
 
-Seguridad: `_data/reclamos.json` SIEMPRE existe (snapshot commiteado). Si la
-descarga falla, no sobreescribe y sale 0: el build nunca se rompe por esto.
+Seguridad: si la descarga falla, NO se rompe el build. Se conserva el snapshot
+commiteado; si no hay snapshot y se pasó `--local-src`, se copia desde un
+checkout local del repo de datos. Siempre sale 0.
 
 Uso:
-    python scripts/sync_datos.py              # descarga y escribe si es válido
-    python scripts/sync_datos.py --local-only # no toca la red
+    python scripts/sync_datos.py
+    python scripts/sync_datos.py --local-src "../Datos Publicos/www/datos"
+    python scripts/sync_datos.py --local-only
 """
 
 import argparse
@@ -21,11 +23,16 @@ import urllib.request
 from datetime import datetime, timezone
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_PATH = os.path.join(REPO_DIR, "_data", "reclamos.json")
 
-BASE_URL = "https://raw.githubusercontent.com/miravosqueinteresante/datos-publicos/main/www/datos/reclamos.json"
+BASE_URL = ("https://raw.githubusercontent.com/miravosqueinteresante/"
+            "datos-publicos/main/www/datos/")
 TIMEOUT = 60
-REQUIRED_KEYS = ("_meta", "kpis", "por_anio", "por_categoria", "por_dependencia")
+
+# archivo -> claves mínimas que debe tener para considerarse válido
+FILES = {
+    "reclamos.json": ("_meta", "kpis", "por_anio", "por_categoria", "por_dependencia"),
+    "arbolado.json": ("_meta", "grupos", "titular", "administraciones"),
+}
 
 
 def fetch_json(url):
@@ -34,38 +41,71 @@ def fetch_json(url):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def valid(payload):
+def valid(payload, required):
     if not isinstance(payload, dict):
         return False
-    return all(k in payload for k in REQUIRED_KEYS)
+    return all(k in payload for k in required)
+
+
+def describe(payload):
+    if "kpis" in payload:
+        return "%d registros" % payload["kpis"].get("total", 0)
+    return "%d registros de arbolado" % payload.get("total_registros_arbolado", 0)
+
+
+def sync_file(name, required, local_src):
+    out_path = os.path.join(REPO_DIR, "_data", name)
+
+    if local_src:
+        src = os.path.join(local_src, name)
+        if not os.path.exists(src):
+            print("  WARN: no existe %s; se conserva el snapshot." % src)
+            return 0
+        with open(src, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+        if not valid(payload, required):
+            print("  WARN: %s local inválido; se conserva el snapshot." % name)
+            return 0
+        origen = "local"
+    else:
+        try:
+            payload = fetch_json(BASE_URL + name)
+            if not valid(payload, required):
+                raise ValueError("estructura inválida")
+            origen = "red"
+        except Exception as exc:
+            print("  WARN: sync de %s fallido (%s). Se conserva el snapshot local." % (name, exc))
+            return 0
+
+    payload.setdefault("_meta", {})["sincronizado"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print("OK: _data/%s = %s (%s)" % (name, describe(payload), origen))
+    return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--local-only", action="store_true")
+    parser.add_argument("--local-only", action="store_true",
+                        help="no toca la red; informa el snapshot actual")
+    parser.add_argument("--local-src", default=None,
+                        help="carpeta con los JSON de respaldo (p. ej. ../Datos Publicos/www/datos)")
     args = parser.parse_args()
 
     if args.local_only:
-        with open(OUT_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        print("Snapshot local: %d registros (sync %s)" %
-              (data.get("_meta", {}).get("registros", 0),
-               data.get("_meta", {}).get("sincronizado", "?")))
+        for name in FILES:
+            path = os.path.join(REPO_DIR, "_data", name)
+            if not os.path.exists(path):
+                print("%s: no existe" % name)
+                continue
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            print("%s: %s (sync %s)" % (
+                name, describe(data), data.get("_meta", {}).get("sincronizado", "?")))
         return 0
 
-    try:
-        payload = fetch_json(BASE_URL)
-        if not valid(payload):
-            raise ValueError("Estructura invalida")
-    except Exception as exc:
-        print("  WARN: sync fallido (%s). Se conserva el snapshot local." % exc)
-        return 0
-
-    payload["_meta"]["sincronizado"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-    print("OK: _data/reclamos.json = %d registros desde %s" %
-          (payload["_meta"]["registros"], BASE_URL))
+    for name, required in FILES.items():
+        sync_file(name, required, args.local_src)
     return 0
 
 

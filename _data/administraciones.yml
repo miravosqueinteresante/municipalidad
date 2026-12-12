@@ -1,0 +1,81 @@
+# Administraciones municipales de Asunción, 2023–2026
+#
+# Fuente narrativa y citas: Reclamos Municipalidad/Emergencia/contexto-politico-institucional.md
+# Este archivo lo recorre la página /emergencia-2026/ para el bloque político.
+#
+# LÍMITE DURO: el dataset de reclamos corta el 11/09/2026 y NO contiene ningún
+# día de la gestión iniciada el 3/11/2026. Sus cifras no pueden atribuirse a la
+# intendenta actual.
+
+dataset:
+  fecha_corte: "11/09/2026"
+  registros: 15560
+  contiene_gestion_actual: false
+  nota: >-
+    Los 15.560 registros corresponden a las gestiones Rodríguez y Bello.
+    La intendenta Soledad Núñez asumió el 3/11/2026, 53 días después del corte.
+
+administraciones:
+  - id: rodriguez_2023_2025_08_21
+    desde: "2021-11-09"
+    hasta: "2025-08-22"
+    intendente: "Óscar «Nenecho» Rodríguez"
+    partido: "ANR — Honor Colorado"
+    cargo: "Intendente"
+    bucket_datos: "rodriguez_2023_2025_08_21"
+    nota: >-
+      Electo para el período 2021–2026. Renunció el 22/8/2025 en medio de la
+      intervención, para evitar la destitución por la Cámara de Diputados.
+    fuente: "https://www.abc.com.py/politica/2025/08/22/nenecho-rodriguez-renuncia-a-la-intendencia-de-asuncion"
+
+  - id: intervencion_2025_06_24_2025_10_23
+    desde: "2025-06-24"
+    hasta: "2025-10-23"
+    intendente: "Carlos Pereira Olmedo"
+    partido: "Poder Ejecutivo"
+    cargo: "Interventor"
+    bucket_datos: null
+    nota: >-
+      Decreto 4059/2025, en el marco de la Ley 317/1994. Durante el lapso de
+      intervención, las funciones del intendente recayeron en el interventor.
+      Presentó informe final el 22/8/2025.
+    fuente: null
+
+  - id: bello_2025_08_22_2026_09_11
+    desde: "2025-08-22"
+    hasta: "2026-11-03"
+    intendente: "Luis Bello"
+    partido: "ANR — Honor Colorado"
+    cargo: "Intendente"
+    bucket_datos: "bello_2025_08_22_2026_09_11"
+    nota: >-
+      La Junta Municipal lo eligió intendente interino el 27/8/2025 con 15 votos
+      (nueve cartistas y seis disidentes), tras la renuncia de Rodríguez.
+      Completó el período 2021–2026. La declaración municipal del 5/3/2026 sobre
+      capacidad operativa es de esta gestión.
+    fuente: "https://www.abc.com.py/politica/2025/08/27/luis-bello-nuevo-intendente-de-asuncion-fue-elegido-con-voto-secreto"
+
+  - id: nunez_2026_11_03
+    desde: "2026-11-03"
+    hasta: null
+    intendente: "Soledad Núñez"
+    partido: "Independiente — alianza PLRA, PPQ, PDP, PRF y Partido de la Libertad"
+    cargo: "Intendenta"
+    bucket_datos: null
+    nota: >-
+      Electa el 4/10/2026; asumió el 3/11/2026 para el período 2026–2031.
+      Llevaba 35 días en el cargo cuando ocurrió el temporal del 8/12/2026.
+      No tiene ningún registro en el dataset, cuyo corte es 11/09/2026.
+    fuente: "https://www.infobae.com/america/agencias/2026/11/04/la-opositora-soledad-nunez-asume-como-intendenta-de-asuncion-y-promete-transparencia"
+
+# Composiciones y hechos de la Junta Municipal (2026–2031):
+# mayoría colorada; 15 de 24 bancas al cierre del escrutinio (ABC, 11/11/2026)
+# y 14 de 24 al 11/12/2026 (ADN). Usar «mayoría colorada» cuando no corresponda
+# una fecha concreta.
+junta_municipal:
+  mayoria: "ANR — Honor Colorado"
+  presidencia: "Gerardo «Gringo» Benítez Ayala"
+  nota: >-
+    Las fuentes informan 15 bancas de 24 al cierre del escrutinio y 14 al
+    momento de la convocatoria de diciembre, con quiebres internos del bloque
+    cartista. No se fija una cifra única sin fecha.
