@@ -624,20 +624,35 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* El árbol gira sobre la base del tronco; los cables ceden. */
+/* Escena: el reposo es el dibujo; el puntero es un extra.
+   Al pasar el puntero el árbol cae, los cables se huelgan y se sueltan,
+   y la tormenta arranca. Con prefers-reduced-motion se ve el estado final,
+   sin movimiento ni lluvia. */
 
 .arbol-escena .arbol {
   transform-box: view-box;
   transform-origin: 300px 268px;
-  transition: transform 900ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.arbol-escena .cables {
-  transition: opacity 450ms ease;
-}
-
-.arbol-escena .cables--sag {
+.arbol-escena .cables--sag,
+.arbol-escena .cables--snap,
+.arbol-escena .gota,
+.arbol-escena .rayo {
   opacity: 0;
+}
+
+.arbol-escena .rayo {
+  stroke: var(--heading-color);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.arbol-escena .gota {
+  stroke: var(--text-color-light);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .arbol-escena:hover .arbol,
@@ -652,16 +667,73 @@
   opacity: 0;
 }
 
-.arbol-escena:hover .cables--sag,
-.arbol-escena:focus-visible .cables--sag,
-.arbol-escena.is-hover .cables--sag {
-  opacity: 1;
+@keyframes cables-holgado {
+  0%, 18% { opacity: 0; }
+  40%, 58% { opacity: 1; }
+  70%, 100% { opacity: 0; }
 }
 
+@keyframes cables-suelto {
+  0%, 62% { opacity: 0; }
+  74%, 100% { opacity: 1; }
+}
+
+@keyframes gota-cae {
+  0% { transform: translate(0, -30px); opacity: 0; }
+  12% { opacity: 0.5; }
+  85% { opacity: 0.3; }
+  100% { transform: translate(-16px, 110px); opacity: 0; }
+}
+
+@keyframes rayo-flash {
+  0%, 4% { opacity: 0; }
+  5%, 7% { opacity: 0.85; }
+  8%, 10% { opacity: 0.15; }
+  11%, 13% { opacity: 0.6; }
+  14%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arbol-escena .arbol {
+    transition: transform 900ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .arbol-escena .cables--rest {
+    transition: opacity 250ms ease;
+  }
+
+  .arbol-escena:hover .cables--sag,
+  .arbol-escena:focus-visible .cables--sag,
+  .arbol-escena.is-hover .cables--sag {
+    animation: cables-holgado 1900ms ease forwards;
+  }
+
+  .arbol-escena:hover .cables--snap,
+  .arbol-escena:focus-visible .cables--snap,
+  .arbol-escena.is-hover .cables--snap {
+    animation: cables-suelto 1900ms ease forwards;
+  }
+
+  .arbol-escena:hover .rayo,
+  .arbol-escena:focus-visible .rayo,
+  .arbol-escena.is-hover .rayo {
+    animation: rayo-flash 2100ms ease-out forwards;
+  }
+
+  .arbol-escena:hover .gota,
+  .arbol-escena:focus-visible .gota,
+  .arbol-escena.is-hover .gota {
+    animation: gota-cae 1150ms linear infinite;
+    animation-delay: var(--d, 0s);
+  }
+}
+
+/* Sin movimiento: el puntero deja el cuadro en el desenlace. */
 @media (prefers-reduced-motion: reduce) {
-  .arbol-escena .arbol,
-  .arbol-escena .cables {
-    transition: none;
+  .arbol-escena:hover .cables--snap,
+  .arbol-escena:focus-visible .cables--snap,
+  .arbol-escena.is-hover .cables--snap {
+    opacity: 1;
   }
 }
 

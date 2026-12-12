@@ -92,17 +92,43 @@ def poste() -> str:
 
 
 def cables() -> str:
-    """Tres cables desde el poste hasta el borde derecho, en dos estados.
+    """Tres cables en tres estados: tensos, holgados y sueltos.
 
-    En reposo cuelgan apenas; con el árbol encima, el punto de control baja.
-    El cruce entre ambos estados es una transición de opacidad en CSS.
+    En reposo cuelgan apenas; con el árbol encima el punto de control baja; y
+    cuando el peso los vence, cada cable queda partido en dos tramos colgando.
+    Las tres capas se alternan con animaciones CSS, sin geometría animada.
     """
     alturas = (112, 122, 132)
     rest = "".join(curve(98, y, 250, y + 6, 400, y) for y in alturas)
     sag = "".join(curve(98, y, 205, y + 26, 400, y) for y in alturas)
+    snap = ""
+    for y in alturas:
+        snap += curve(98, y, 140, y + 34, 188, y + 56)
+        snap += curve(400, y, 340, y + 24, 292, y + 40)
     return (
         f'<path class="cables cables--rest" d="{rest}"/>'
         f'<path class="cables cables--sag" d="{sag}"/>'
+        f'<path class="cables cables--snap" d="{snap}"/>'
+    )
+
+
+def lluvia() -> str:
+    """Catorce gotas finas. Solo se mueven con el puntero encima."""
+    xs = (30, 62, 94, 126, 158, 190, 222, 254, 286, 318, 350, 382, 14, 366)
+    ys = (44, 70, 52, 84, 40, 76, 58, 90, 46, 80, 62, 96, 64, 34)
+    gotas = "".join(
+        f'<line class="gota" x1="{x}" y1="{y}" x2="{x - 5}" y2="{y + 16}" '
+        f'style="--d:{round(i * 0.09, 2)}s"/>'
+        for i, (x, y) in enumerate(zip(xs, ys))
+    )
+    return f'<g class="lluvia" aria-hidden="true">{gotas}</g>'
+
+
+def rayo() -> str:
+    """Un rayo, detrás de la escena. Parpadea una vez."""
+    return (
+        '<path class="rayo" d="M332 6L314 50L324 54L302 100L312 104L288 146" '
+        'fill="none"/>'
     )
 
 
@@ -141,9 +167,11 @@ def build_svg() -> str:
        (MIT, Lucas Marques); geometría y código propios. Decorativo: no
        representa un conteo de árboles ni afirma una causa. -->
   <g class="suelo">{vereda()}</g>
+  {rayo()}
   {arbol()}
   {cables()}
   {poste()}
+  {lluvia()}
 </svg>
 """
 

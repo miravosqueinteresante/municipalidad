@@ -1,0 +1,10 @@
+{% assign a = site.data.arbolado %}
+{% assign servicio = a.grupos | where: "grupo", "servicio" | first %}
+<div class="note">
+  <strong>Dos unidades, no una.</strong>
+  En este sitio el arbolado se mide de dos formas que no son intercambiables: la categoría individual
+  <em>poda de árboles en la vía pública</em> ({{ a.titular.total | numero }} registros) y el
+  <em>núcleo de servicio</em>, que suma poda y destronque ({{ servicio.total | numero }} registros).
+  Cada página dice cuál de las dos usa.
+  <a href="{{ '/emergencia-2026/taxonomia/' | relative_url }}">Ver la taxonomía y sus límites</a>.
+</div>
