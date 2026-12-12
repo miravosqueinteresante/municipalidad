@@ -192,14 +192,17 @@ last_modified_at: 2026-12-13
 </section>
 
 <section class="home-section">
-  <h2 class="section-title">Qué se puede preguntar</h2>
+  <h2 class="section-title">Qué preguntar y qué proponer</h2>
 
   <p>
-    Estas son las preguntas que el registro deja abiertas. Ninguna se puede responder con este archivo:
-    por eso son preguntas. Cualquiera puede presentarlas por escrito como pedido de acceso a la
-    información pública (Ley 5282/2014); las tres primeras se responden con el mismo sistema que produjo
-    estos datos.
+    El registro termina el {{ e._meta.fecha_corte }}. A las gestiones que aparecen en estos datos se les
+    puede pedir cuentas por lo que registraron. A la gestión actual, no: no tiene un solo día en el
+    archivo. Por eso a la primera se le pregunta y a la segunda se le propone. Ninguna de las preguntas
+    se responde con este registro, y cualquiera puede presentarlas por escrito como pedido de acceso a la
+    información pública (Ley 5282/2014).
   </p>
+
+  <h3>Al registro de las gestiones anteriores</h3>
 
   <ol class="preguntas">
     <li>¿Cuántos de los {{ a.grupos[0].total | numero }} pedidos de poda y destronque fueron ejecutados, y en qué fecha?</li>
@@ -207,6 +210,36 @@ last_modified_at: 2026-12-13
     <li>¿Existe una orden de trabajo por cada reclamo? ¿Se puede publicar, aunque sea agregada por barrio y mes?</li>
     <li>¿Qué pasó con los más de 70 árboles que la propia Municipalidad estimó que requerían intervención en marzo de 2026?</li>
     <li>La Ley 4928/2013 fija cinco días hábiles, contados desde el acta de inspección, para que la Municipalidad resuelva si autoriza o rechaza una poda o una tala. ¿Se cumplió ese plazo en las {{ a.grupos[1].total | numero }} solicitudes de autorización?</li>
+  </ol>
+
+  <h3>A la gestión actual: qué permitiría planificar</h3>
+
+  <p>
+    Cuatro propuestas que salen de lo que este registro no puede medir.
+  </p>
+
+  <ol class="preguntas">
+    <li>
+      <strong>Una fecha de cierre por trámite.</strong> Con eso «finalizado» deja de ser una etiqueta y
+      pasa a ser un dato verificable, y el atraso se puede medir mes a mes.
+    </li>
+    <li>
+      <strong>Una línea de base y una meta pública.</strong> Hoy hay {{ s.n | numero }} pedidos abiertos
+      y el {{ s.cubos.gte730 | times: 100.0 | divided_by: s.n | round: 1 | replace: ".", "," }} % supera
+      los dos años. Sin línea de base no hay forma de saber si la situación mejora.
+    </li>
+    <li>
+      <strong>Priorizar por antigüedad y por zona, no por orden de llegada.</strong> El registro permite
+      ordenar la cola por fecha y agruparla por barrio: en 2025 los pedidos de arbolado aparecen en
+      {{ e.barrios["2025"].con_arbolado }} de los {{ e.barrios["2025"].total }} barrios que registran
+      reclamos. La ruta se puede planificar en lugar de improvisarse.
+    </li>
+    <li>
+      <strong>Publicar el inventario de riesgo y la coordinación con ANDE.</strong> La nota municipal de
+      marzo de 2026 dice que identificar árboles con riesgo de caída es técnicamente posible. Publicar ese
+      listado y el estado del trabajo con ANDE sobre el tendido convierte una intención en un plan
+      verificable.
+    </li>
   </ol>
 </section>
 
