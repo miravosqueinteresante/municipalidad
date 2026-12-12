@@ -47,6 +47,7 @@ jobs:
           JEKYLL_ENV: production
       - name: Verificar página y coherencia de cifras
         run: |
+          python -m pip install --quiet pyyaml
           python scripts/check_pagina.py --sin-red
           python scripts/check_coherencia.py
       - name: Upload artifact
