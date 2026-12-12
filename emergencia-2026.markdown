@@ -8,6 +8,7 @@ last_modified_at: 2026-12-13
 
 {% assign a = site.data.arbolado %}
 {% assign e = site.data.emergencia %}
+{% assign r = site.data.reclamos %}
 {% assign s = e.espera.servicio %}
 {% assign ga = e.cierre | where: "etiqueta", "Gestión Ambiental" | first %}
 {% assign pmv = e.cierre | where: "etiqueta", "Policía Municipal de Vigilancia" | first %}
@@ -23,16 +24,16 @@ last_modified_at: 2026-12-13
       <div class="kpi-label">Pedidos de poda y destronque</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-value">{{ s.mediana | round: 0 | numero }}</div>
-      <div class="kpi-label">Días de espera mediana de lo que sigue abierto</div>
+      <div class="kpi-value">{{ a.titular.total | numero }}</div>
+      <div class="kpi-label">Poda en vía pública, categoría más frecuente</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-value">{{ s.cubos.gte730 | times: 100.0 | divided_by: s.n | round: 1 | replace: ".", "," }}%</div>
-      <div class="kpi-label">Lleva más de dos años esperando</div>
+      <div class="kpi-value">{{ a.grupos[0].total | times: 100.0 | divided_by: r.kpis.total | round: 1 | replace: ".", "," }}%</div>
+      <div class="kpi-label">Del total de reclamos registrados, por poda y destronque</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-value">{{ ga.por_anio["2026"].tasa | replace: ".", "," }}%</div>
-      <div class="kpi-label">Cerró Gestión Ambiental en 2026</div>
+      <div class="kpi-value">{{ a.total_registros_arbolado | numero }}</div>
+      <div class="kpi-label">Registros en diez categorías de arbolado</div>
     </div>
   </div>
 </div>
@@ -114,7 +115,8 @@ last_modified_at: 2026-12-13
   <h2 class="section-title">La espera</h2>
 
   <p>
-    De los {{ s.n | numero }} pedidos de poda y destronque que siguen abiertos, la mitad lleva más de dos
+    De los {{ s.n | numero }} pedidos de poda y destronque que siguen abiertos, el
+    {{ s.cubos.gte730 | times: 100.0 | divided_by: s.n | round: 1 | replace: ".", "," }} % lleva más de dos
     años esperando. La mediana es de {{ s.mediana | round: 0 | numero }} días; el 10 % más antiguo supera
     los {{ s.p90 | numero }}. Se mide desde la fecha que consta en el archivo, no desde la presentación
     del vecino.
