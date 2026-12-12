@@ -11,9 +11,8 @@ last_modified_at: 2026-12-13
 {% assign r = site.data.reclamos %}
 {% assign s = e.espera.servicio %}
 {% assign ga = e.cierre | where: "etiqueta", "Gestión Ambiental" | first %}
-{% assign pmv = e.cierre | where: "etiqueta", "Policía Municipal de Vigilancia" | first %}
 {% assign cobertura = e.cobertura_finalizados["2024"] %}
-{% assign anios = "2023,2024,2025,2026" | split: "," %}
+{% assign admin_data = site.data.administraciones %}
 {% assign pasos = site.data.emergencia_cronologia.hitos | where: "paso", true %}
 
 <div class="emergencia-hero">
@@ -57,93 +56,87 @@ last_modified_at: 2026-12-13
 </section>
 
 <section class="home-section">
-  <h2 class="section-title">El contraste</h2>
+  <h2 class="section-title">Quién gobernaba</h2>
 
   <p>
-    Dos dependencias, el mismo sistema, el mismo formulario. Una cierra casi todo lo que recibe; la otra,
-    una fracción mínima. Estos son los registros que figuran como finalizados sobre el total de cada año.
+    El registro cubre un período con tres gobiernos municipales y una intervención. Cada cifra de esta
+    página pertenece a una de esas administraciones y a una fecha.
   </p>
 
   <div class="table-wrap">
-    <table class="dash-table tabla-cierre">
-      <caption>
-        Proporción de registros finalizados por dependencia y año. El año es el del registro, no el de la
-        gestión: 2025 incluye registros de las gestiones Rodríguez y Bello, cuyo corte es el 22/8/2025.
-      </caption>
+    <table class="dash-table">
       <thead>
         <tr>
-          <th scope="col">Año</th>
-          <th scope="col">Gestión Ambiental</th>
-          <th scope="col">Policía Municipal de Vigilancia</th>
+          <th scope="col">Período</th>
+          <th scope="col">Cargo</th>
+          <th scope="col">Partido / origen</th>
         </tr>
       </thead>
       <tbody>
-        {% for anio in anios %}
-        {% assign cg = ga.por_anio[anio] %}
-        {% assign cp = pmv.por_anio[anio] %}
+        {% for adm in admin_data.administraciones %}
         <tr>
-          <th scope="row">{{ anio }}</th>
           <td>
-            {% if cg.cubierto %}
-            <span class="barra" style="--t:{{ cg.tasa }}"><i></i></span>
-            <span class="barra-num">{{ cg.tasa | replace: ".", "," }} %</span>
-            {% else %}
-            <span class="sin-datos">sin datos</span>
-            {% endif %}
+            {{ adm.desde | date: "%d/%m/%Y" }} –
+            {% if adm.hasta %}{{ adm.hasta | date: "%d/%m/%Y" }}{% else %}en curso{% endif %}
           </td>
-          <td>
-            <span class="barra" style="--t:{{ cp.tasa }}"><i></i></span>
-            <span class="barra-num">{{ cp.tasa | replace: ".", "," }} %</span>
-          </td>
+          <td><strong>{{ adm.intendente }}</strong><br>{{ adm.cargo }}</td>
+          <td>{{ adm.partido }}</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
 
-  <p class="dash-note">
-    En 2024 el listado de finalizados cubre {{ cobertura.cubiertas }} de {{ cobertura.totales }}
-    dependencias. Gestión Ambiental no está entre ellas: recibió
-    {{ ga.por_anio["2024"].pendientes | numero }} pedidos ese año y no tiene una sola fila finalizada.
-    No se puede saber si no cerró nada o si el listado está incompleto. Por eso dice «sin datos» y no
-    «0 %». Además, 2026 llega hasta el {{ e._meta.fecha_corte }}: es un año incompleto y su tasa no se
-    compara con las anteriores sin esa salvedad.
-  </p>
+  <div class="note">
+    <strong>El límite que ordena todo lo demás.</strong>
+    El registro corta el {{ e._meta.fecha_corte }}. Soledad Núñez asumió el 3/11/2026, 53 días después:
+    <strong>el dataset no contiene ningún día de su gestión</strong>. Ninguna cifra de esta página puede
+    atribuírsele. La respuesta a la emergencia, en cambio, ocurrió bajo su administración, con 35 días en
+    el cargo.
+  </div>
 </section>
 
 <section class="home-section">
-  <h2 class="section-title">La espera</h2>
+  <h2 class="section-title">Qué muestra el registro</h2>
+
+  <p>
+    La dependencia que recibe los pedidos de arbolado es Gestión Ambiental. Esto es lo que figura como
+    finalizado sobre el total de cada año.
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-value">{{ ga.por_anio["2023"].tasa | replace: ".", "," }}%</div>
+      <div class="kpi-label">2023</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value"><span class="sin-datos">sin datos</span></div>
+      <div class="kpi-label">2024</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">{{ ga.por_anio["2025"].tasa | replace: ".", "," }}%</div>
+      <div class="kpi-label">2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">{{ ga.por_anio["2026"].tasa | replace: ".", "," }}%</div>
+      <div class="kpi-label">2026*</div>
+    </div>
+  </div>
 
   <p>
     De los {{ s.n | numero }} pedidos de poda y destronque que siguen abiertos, el
-    {{ s.cubos.gte730 | times: 100.0 | divided_by: s.n | round: 1 | replace: ".", "," }} % lleva más de dos
-    años esperando. La mediana es de {{ s.mediana | round: 0 | numero }} días; el 10 % más antiguo supera
-    los {{ s.p90 | numero }}. Se mide desde la fecha que consta en el archivo, no desde la presentación
-    del vecino.
+    {{ s.cubos.gte730 | times: 100.0 | divided_by: s.n | round: 1 | replace: ".", "," }} % lleva más de
+    dos años esperando. La mediana es de {{ s.mediana | round: 0 | numero }} días. Se mide desde la fecha
+    que consta en el archivo, no desde la presentación del vecino.
   </p>
 
-  <ul class="espera">
-    <li>
-      <span class="espera-label">Menos de 90 días</span>
-      <span class="barra" style="--t:{{ s.cubos.lt90 | times: 100.0 | divided_by: s.n }}"><i></i></span>
-      <span class="espera-num">{{ s.cubos.lt90 | numero }}</span>
-    </li>
-    <li>
-      <span class="espera-label">De 90 días a un año</span>
-      <span class="barra" style="--t:{{ s.cubos.d90_364 | times: 100.0 | divided_by: s.n }}"><i></i></span>
-      <span class="espera-num">{{ s.cubos.d90_364 | numero }}</span>
-    </li>
-    <li>
-      <span class="espera-label">De uno a dos años</span>
-      <span class="barra" style="--t:{{ s.cubos.d365_729 | times: 100.0 | divided_by: s.n }}"><i></i></span>
-      <span class="espera-num">{{ s.cubos.d365_729 | numero }}</span>
-    </li>
-    <li>
-      <span class="espera-label">Más de dos años</span>
-      <span class="barra" style="--t:{{ s.cubos.gte730 | times: 100.0 | divided_by: s.n }}"><i></i></span>
-      <span class="espera-num">{{ s.cubos.gte730 | numero }}</span>
-    </li>
-  </ul>
+  <p class="dash-note">
+    En 2024 el listado de finalizados cubre {{ cobertura.cubiertas }} de {{ cobertura.totales }}
+    dependencias y Gestión Ambiental no está entre ellas: los
+    {{ ga.por_anio["2024"].pendientes | numero }} pedidos de ese año no tienen una sola fila finalizada.
+    Puede que no haya cerrado nada o que el listado esté incompleto; por eso dice «sin datos» y no «0 %».
+    * 2026 llega hasta el {{ e._meta.fecha_corte }}: es un año incompleto.
+  </p>
 </section>
 
 <section class="home-section">
