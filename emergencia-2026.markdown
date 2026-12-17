@@ -2,8 +2,8 @@
 layout: page
 title: "Podar árboles fue el reclamo más frecuente de Asunción y llegó el temporal del 8 de diciembre"
 permalink: /emergencia-2026/
-description: "Entre 2023 y septiembre de 2026 la ciudad registró 1.982 pedidos de poda y destronque. La dependencia que los recibe cierra una fracción mínima. El registro no permite vincular un pedido con una caída."
-last_modified_at: 2026-12-13
+description: "Entre 2023 y septiembre de 2026 la ciudad registró pedidos de poda y destronque. La dependencia que los recibe cierra una fracción mínima. El registro no permite vincular un pedido con una caída."
+last_modified_at: 2026-12-16
 ---
 
 {% assign a = site.data.arbolado %}
@@ -59,8 +59,9 @@ last_modified_at: 2026-12-13
   <h2 class="section-title">Quién gobernaba</h2>
 
   <p>
-    El registro cubre un período con tres gobiernos municipales y una intervención. Cada cifra de esta
-    página pertenece a una de esas administraciones y a una fecha.
+    El período de esta página abarca tres gobiernos municipales y una intervención. El registro de
+    reclamos, en cambio, contiene solo registros de las gestiones Rodríguez y Bello: la gestión actual no
+    tiene ningún día en él. Cada cifra del dataset pertenece a una de esas administraciones y a una fecha.
   </p>
 
   <div class="table-wrap">
@@ -76,8 +77,8 @@ last_modified_at: 2026-12-13
         {% for adm in admin_data.administraciones %}
         <tr>
           <td>
-            {{ adm.desde | date: "%d/%m/%Y" }} –
-            {% if adm.hasta %}{{ adm.hasta | date: "%d/%m/%Y" }}{% else %}en curso{% endif %}
+            {% if adm.desde_texto %}{{ adm.desde_texto }}{% else %}{{ adm.desde | date: "%d/%m/%Y" }}{% endif %} –
+            {% if adm.hasta_texto %}{{ adm.hasta_texto }}{% elsif adm.hasta %}{{ adm.hasta | date: "%d/%m/%Y" }}{% else %}en curso{% endif %}
           </td>
           <td><strong>{{ adm.intendente }}</strong><br>{{ adm.cargo }}</td>
           <td>{{ adm.partido }}</td>
@@ -90,7 +91,7 @@ last_modified_at: 2026-12-13
   <div class="note">
     <strong>El límite que ordena todo lo demás.</strong>
     El registro corta el {{ e._meta.fecha_corte }}. Soledad Núñez asumió el 3/11/2026, 53 días después:
-    <strong>el dataset no contiene ningún día de su gestión</strong>. Ninguna cifra de esta página puede
+    <strong>el dataset no contiene ningún día de su gestión</strong>. Ninguna cifra del registro puede
     atribuírsele. La respuesta a la emergencia, en cambio, ocurrió bajo su administración, con 35 días en
     el cargo.
   </div>
@@ -100,8 +101,9 @@ last_modified_at: 2026-12-13
   <h2 class="section-title">Qué muestra el registro</h2>
 
   <p>
-    La dependencia que recibe los pedidos de arbolado es Gestión Ambiental. Esto es lo que figura como
-    finalizado sobre el total de cada año.
+    La mayoría de los pedidos de arbolado los recibe Gestión Ambiental. Estas son las tasas de cierre de
+    toda la dependencia por año, no solo de las categorías de arbolado: es lo que figura como finalizado
+    sobre el total de cada año.
   </p>
 
   <div class="kpi-grid">
@@ -184,8 +186,9 @@ last_modified_at: 2026-12-13
     <div class="limite">
       <h3>No prueba ejecución</h3>
       <p>
-        «Finalizado» es una clasificación administrativa. El propio portal advierte que puede describir
-        casos en que «no se constató lo denunciado». Un registro cerrado no equivale a una poda hecha.
+        «Finalizado» es una clasificación administrativa. Los campos de texto libre del archivo incluyen
+        finalizaciones como «no se constató lo denunciado». Un registro cerrado no equivale a una poda
+        hecha.
       </p>
     </div>
   </div>
@@ -241,19 +244,19 @@ last_modified_at: 2026-12-13
     De los {{ a.grupos[0].total | numero }} pedidos del núcleo, {{ a.grupos[0].categorias[0].total | numero }}
     son de poda y {{ a.grupos[0].categorias[1].total | numero }} de destronque: el
     {{ a.grupos[0].categorias[1].total | times: 100.0 | divided_by: a.grupos[0].total | round: 0 }} % de lo
-    que se pide es sacar el árbol, no podarlo. Una ciudad que extrae uno de cada tres árboles que se le
-    reclaman necesita una meta de copa, no una cola de espera.
+    que se pide es sacar el árbol, no podarlo. Una ciudad donde uno de cada tres pedidos es de
+    extracción necesita una meta de copa, no una cola de espera.
   </p>
 
   <h3>Un caso en la misma sesión</h3>
 
   <p>
-    El 11/12/2026, en la sesión convocada por la emergencia, la Junta Municipal aprobó por 16 votos contra
-    6 dos excepciones al Plan Regulador, entre ellas un edificio de 44 pisos en Ntra. Señora del Carmen y
-    Dr. López Moreira
+    Según HOY (publicado el 11/12/2026), en la sesión convocada por la emergencia la Junta Municipal
+    aprobó por 16 votos contra 6 dos excepciones al Plan Regulador, entre ellas un edificio de 44 pisos
+    en Ntra. Señora del Carmen y Dr. López Moreira
     (<a href="https://www.hoy.com.py/politica/2026/12/11/en-plena-emergencia-concejales-aprueban-construccion-de-edificio-de-44-pisos" target="_blank" rel="noopener noreferrer">HOY, 11/12/2026</a>).
-    La misma semana, el reporte municipal que cita ese diario contabilizaba 1.500 árboles caídos; el
-    récord anterior era de 800.
+    El mismo diario menciona un reporte de 1.500 árboles caídos, con un récord anterior de 800; La
+    Política Online informó más de 1.600 el 10/12/2026. No hay un conteo oficial único.
   </p>
 
   <p>
@@ -390,8 +393,9 @@ last_modified_at: 2026-12-13
   <details>
     <summary>Cómo se calculó y qué se corrigió</summary>
     <p>
-      Las cifras no están escritas a mano: se generan con un script sobre los cuatro archivos Excel
-      entregados por la Municipalidad. Un test independiente falla si una cifra publicada deja de
+      Las cifras del dataset no están escritas a mano: se generan con un script sobre los cuatro
+      archivos Excel entregados por la Municipalidad. Las cifras que vienen de notas periodísticas se
+      citan con su medio y su fecha. Un test independiente falla si una cifra del dataset deja de
       coincidir con los archivos.
     </p>
     <p>

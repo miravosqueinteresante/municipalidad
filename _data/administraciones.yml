@@ -18,6 +18,7 @@ dataset:
 administraciones:
   - id: rodriguez_2023_2025_08_21
     desde: "2021-11-09"
+    desde_texto: "2021"
     hasta: "2025-08-22"
     intendente: "Óscar «Nenecho» Rodríguez"
     partido: "ANR — Honor Colorado"
@@ -26,27 +27,31 @@ administraciones:
     nota: >-
       Electo para el período 2021–2026. Renunció el 22/8/2025 en medio de la
       intervención, para evitar la destitución por la Cámara de Diputados.
+      La fecha exacta de asunción no consta en las fuentes archivadas: se cita el año.
     fuente: "https://www.abc.com.py/politica/2025/08/22/nenecho-rodriguez-renuncia-a-la-intendencia-de-asuncion"
 
   - id: intervencion_2025_06_24_2025_10_23
     desde: "2025-06-24"
+    desde_texto: "2025"
     hasta: "2025-10-23"
-    intendente: "Carlos Pereira Olmedo"
+    hasta_texto: "2025"
+    intendente: "Carlos Pereira"
     partido: "Poder Ejecutivo"
     cargo: "Interventor"
     bucket_datos: null
     nota: >-
-      Decreto 4059/2025, en el marco de la Ley 317/1994. Durante el lapso de
-      intervención, las funciones del intendente recayeron en el interventor.
-      Presentó informe final el 22/8/2025.
-    fuente: null
+      Intervención dispuesta por el Poder Ejecutivo en 2025; durante ese lapso
+      las funciones del intendente recayeron en el interventor. El 22/8/2025
+      presentó su informe final (ABC Color). Las fechas exactas de inicio y fin
+      no están verificadas en el material archivado.
+    fuente: "https://www.abc.com.py/politica/2025/08/22/nenecho-rodriguez-renuncia-a-la-intendencia-de-asuncion"
 
   - id: bello_2025_08_22_2026_09_11
-    desde: "2025-08-22"
+    desde: "2025-08-27"
     hasta: "2026-11-03"
     intendente: "Luis Bello"
     partido: "ANR — Honor Colorado"
-    cargo: "Intendente"
+    cargo: "Intendente interino"
     bucket_datos: "bello_2025_08_22_2026_09_11"
     nota: >-
       La Junta Municipal lo eligió intendente interino el 27/8/2025 con 15 votos
@@ -59,7 +64,7 @@ administraciones:
     desde: "2026-11-03"
     hasta: null
     intendente: "Soledad Núñez"
-    partido: "Independiente — alianza PLRA, PPQ, PDP, PRF y Partido de la Libertad"
+    partido: "Alianza opositora"
     cargo: "Intendenta"
     bucket_datos: null
     nota: >-
